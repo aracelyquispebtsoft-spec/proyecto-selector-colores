@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selector de Colores Pro</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            text-align: center; 
+            padding: 50px; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+        }
+        
+        .container {
+            background: white;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 30px;
+        }
+        
+        input[type="color"] { 
+            width: 100%;
+            max-width: 300px;
+            height: 60px; 
+            cursor: pointer;
+            border: none;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        #cuadroColor { 
+            width: 100%;
+            max-width: 350px;
+            height: 200px; 
+            margin: 20px auto; 
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease;
+        }
+        
+        #colorElegido { 
+            font-size: 24px; 
+            font-weight: bold; 
+            margin: 20px;
+            color: #333;
+            font-family: 'Courier New', monospace;
+        }
+        
+        button { 
+            padding: 12px 30px; 
+            font-size: 16px; 
+            cursor: pointer; 
+            background: #667eea; 
+            color: white; 
+            border: none; 
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin: 10px 5px;
+        }
+        
+        button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .back-button {
+            background: #6c757d;
+        }
+        
+        .back-button:hover {
+            background: #5a6268;
+        }
+        
+        .mensaje-copiado {
+            color: #28a745;
+            font-weight: bold;
+            margin-top: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .mensaje-copiado.mostrar {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎨 Mi Selector de Colores Pro</h1>
+        
+        <input type="color" 
+               id="miColor" 
+               value="#667eea">
+        
+        <div id="cuadroColor" 
+             style="background-color:#667eea">
+        </div>
+        
+        <p id="colorElegido">#667eea = rgb(102, 126, 234)</p>
+        
+        <button id="btnCopiar">📋 Copiar Código</button>
+        <button class="back-button" onclick="window.location.href='index.html'">
+            ← Volver al Tutorial
+        </button>
+        
+        <p class="mensaje-copiado" id="mensajeCopiado">✓ ¡Código copiado!</p>
+    </div>
+    
+    <script>
+        const inputColor = document.getElementById('miColor');
+        const textoColor = document.getElementById('colorElegido');
+        const cuadroColor = document.getElementById('cuadroColor');
+        const btnCopiar = document.getElementById('btnCopiar');
+        const mensajeCopiado = document.getElementById('mensajeCopiado');
+        
+        function hexARgb(hex) {
+            hex = hex.replace('#', '');
+            const r = parseInt(hex.substring(0, 2), 16);
+            const g = parseInt(hex.substring(2, 4), 16);
+            const b = parseInt(hex.substring(4, 6), 16);
+            return `rgb(${r}, ${g}, ${b})`;
+        }
+        
+        inputColor.addEventListener('input', function() {
+            const color = inputColor.value;
+            textoColor.textContent = color + ' = ' + hexARgb(color);
+            cuadroColor.style.backgroundColor = color;
+        });
+        
+        btnCopiar.addEventListener('click', function() {
+            navigator.clipboard.writeText(inputColor.value);
+            
+            // Mostrar mensaje de confirmación
+            mensajeCopiado.classList.add('mostrar');
+            setTimeout(() => {
+                mensajeCopiado.classList.remove('mostrar');
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
